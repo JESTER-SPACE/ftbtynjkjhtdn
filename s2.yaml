@@ -1,0 +1,17 @@
+curl 'https://5sim.net/v1/user/check/1103803147' \
+  -H 'accept: application/json' \
+  -H 'accept-language: en-US,en;q=0.9' \
+  -H 'cache-control: no-cache' \
+  -b '_cfuvid=fxbdo1oo74jNJpla9twVEIQpwuGyP1N7_tprrRX3qk0-1796539720.4869092-1.0.1.1-CKIDbwx7CAQomKo5wRqe0wnJCdjRzPcFFLLsb3o.CuI; token=eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTcxNDUyMTEsImlhdCI6MTc5NjU0MDQxMSwicmF5IjoiZDgxOTNjM2FmMGEyYWY4NmVjYjQzODUwMDRmM2Y4NjQiLCJzdWIiOjQwNzc3MDksInhzcmYiOiJhNjg1M2RmNC01YzFmLTQ2YzctOGE5NC1iN2I1NzY0MjQ5ZDAifQ.srjJRqd9ElLAnsw7i8lR_LR9u3uevSIV7GGssKRkwKxuZb5MNMlM_dTA3_y8gNWO3vYaVp7pXkJXaPr2DFvfLesYOCGAdh8G_3QBSciJHOxRiHMgEqvUKMgz9kTkkB-z0Chb2fZ3hhGQ8OUkQCqvpHguALDbzHoAej3KCu0nw-H-R79H1ELLaAQQaL0bzc-SrNAJhCL60_s89lofwM2LqHuTlKfILqNeYa1tw3RIL5mBBBQjGWjpZ5IFQaTeKPgdCPf-a4DltPaB-4Z_8veQT194FNu0yNRg4kSdWAMabkdA7jeFPRR_cpUPMqRxz3Qkw9x6rmhQIbEs6xnpxgtj_A; XSRF-TOKEN=a6853df4-5c1f-46c7-8a94-b7b5764249d0; cf_clearance=ClVCyp7GssDiksVqVP29jMOgWAhQEo9rBZCaqX3xkGTT0ECumv4K8GskGZ0qpYJy96Tf-rfT_3f_QlpJKy5Dkh47_nCYiAW902HP98ZdVs9bvspCRnZFirOIJ-edgsLsYiUo8JYezkzqgXW7pVp2ezkWcrbtyqKTkCq9FUVqX1Oex7gUxVhRwVWN729xOW0xAMVUcHuJmJMYBXdKAwVfI76ajbHGPoOoiDCDAn9XhudgOfZ4zlu7yynSPRw9Sx7dM2jE9pCdsNMJu0pT8M0iQzuxZKIqTFqwo9arC-QsfkJ-3uuxGu7FLH4nHzU-hCn_2Ia3XwGcksctdtPX8B5xyKpTtXKH1Ssbjq3fyyTZWLfDZVOgD3uFGAM8ZtYHXDeIU1j55HjQgFbaTnAdSz0Oy8FMWuy_SVOAlCH-untF1D-rYMfmKaML666dDJPfu4OLirx131nT01roxTyRaa1UgAxcAOeAZRUsYDGpi3RV_4d6KaSCkfiISfoKXh4DJS1tQOafq0J2F_AlNkmC-j3QYJbgnadBL5allNPL9Zc-fGiE7D9Q4DiQyjE9-Hsdkerzs1_ZAXlrD7oiBk27FRsHxQLshO2MxltEHsQgo4ZDfDKgplX_bGF8QXqubgw_JthrwwX2SiYycasiWC9Y3IlKjBAMQBFSwt8fnP5DQU8rA3IsBCjqqBA; __cf_bm=kz_2n5dREnYKU0pNB85H7Yxvq0.W8WPPQy.StCe4Vjw-1796540554.6606057-1.0.1.1-dDhOeKxlI3nyjBnKnCTIdXW0ZCaQQouK5AOXngr5t13o2T6LnXD1AwfLW1BmpBWpe6LEjZ1G__D_Fy69WWyA0yNgTsd4D.97bGWlJ685jdzIz0aAlxS2b0At.goULCDD' \
+  -H 'pragma: no-cache' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://5sim.net/order/1103803147' \
+  -H 'sec-ch-ua: "Brave";v="143", "Chromium";v="143", "Not A(Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Linux"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-gpc: 1' \
+  -H 'user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36' \
+  -H 'x-xsrf-token: a6853df4-5c1f-46c7-8a94-b7b5764249d0'
