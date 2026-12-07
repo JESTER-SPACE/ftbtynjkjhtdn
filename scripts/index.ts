@@ -57,7 +57,7 @@ async function check() {
 
     const searchInfo = await worker(config)
 
-    console.log(searchInfo);
+    console.log(searchInfo.ig.errors);
 
 }
 
