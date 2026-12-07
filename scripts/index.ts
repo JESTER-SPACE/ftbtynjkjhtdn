@@ -84,6 +84,8 @@ async function check() {
     }
     try {
         const result = await solveScriptedTimelock(challenge);
+        console.log(result);
+        
         console.log(JSON.stringify(result, null, 2));
     } catch (error) {
         console.error("Solver error:", error);

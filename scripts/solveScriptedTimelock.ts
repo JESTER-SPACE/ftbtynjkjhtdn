@@ -108,9 +108,9 @@ export async function solveScriptedTimelock(
     throw new Error("Incomplete timelock challenge");
   }
 
-  if (expires_at <= now) {
-    throw new Error("Expired timelock challenge");
-  }
+//   if (expires_at <= now) {
+//     throw new Error("Expired timelock challenge");
+//   }
 
   const solution = await solveScriptedTimelockPuzzle(
     base,
