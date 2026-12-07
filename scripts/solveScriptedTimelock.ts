@@ -1,6 +1,4 @@
 
-"use strict";
-
 const MAX_ITERATIONS = 3_100_000;
 const BATCH_SIZE = 512;
 const TIME_BUDGET_MS = 4;
@@ -86,7 +84,7 @@ async function solveScriptedTimelockPuzzle(
   return result.toString(16);
 }
 
-async function solveScriptedTimelock(
+export async function solveScriptedTimelock(
   challenge: TimelockChallenge,
   now: number = Math.floor(Date.now() / 1000)
 ): Promise<TimelockSolution> {
