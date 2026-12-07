@@ -2,5 +2,26 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "axios": "^1.22.0"
-  }
+  },
+  "name": "instagram-checker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thecodej3ster/ftbtynjkjhtdn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/thecodej3ster/ftbtynjkjhtdn/issues"
+  },
+  "homepage": "https://github.com/thecodej3ster/ftbtynjkjhtdn#readme"
 }
