@@ -1,6 +1,6 @@
 import axios, { RawAxiosRequestConfig, AxiosResponseHeaders } from "axios";
 import { ProxyAgent } from "./Proxy";
-import { WorkerConfig } from "../utils/types";
+import { WorkerConfig } from "./types";
 import { CookieStore } from "./cookie";
 import crypto from "crypto";
 
