@@ -25,4 +25,4 @@
 //     console.log(macInfo);
 // }
 
-console.log(process.env)
+console.log(process.env.SB_Url)
