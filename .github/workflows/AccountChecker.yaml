@@ -2,7 +2,7 @@ name: Account Checker
 on:
   workflow_dispatch:
 jobs:
-  Account Check:
+  AccountCheck:
     environment: KEYS
     runs-on: ubuntu-latest
     env:
