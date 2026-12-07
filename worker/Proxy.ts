@@ -3,10 +3,7 @@ import { Agent as HttpsAgent } from "node:https";
 import { setProxyCreds } from "./update";
 import { createClient } from '@supabase/supabase-js'
 console.log(process.env.SB_Url!);
-console.log(process.env)
-
 const db = createClient(process.env.SB_Url!, process.env.SB_Key!)
-
 
 interface ConnectionOptions {
     host: string;
