@@ -11,7 +11,6 @@ async function getMacInfo() {
                 origin: "https://www.instagram.com",
                 referer: "https://www.instagram.com/accounts/password/reset/?ref=faqhelpindex",
                 "x-asbd-id": "359341",
-                "x-csrftoken": "Wacpm8iJSIxkxVma9y6pEa",
                 "x-fb-entry-nonce": "6JddTPhe",
                 "x-fb-friendly-name": "ScriptedTimelockChallengeQuery",
                 "x-fb-lsd": "AdQG5znqRXF5yRW6FpEZLNiwlvQ",
