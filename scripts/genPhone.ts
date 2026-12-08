@@ -14,13 +14,12 @@ const cookies = [
 
 cookieStore.set(cookies)
 
-
 export async function buy() {
     const provider = "virtual66"
     const country = "Canada"
 
     const config: WorkerConfig = {
-        urls: { sms: `'https://5sim.net/v1/user/buy/activation/canada/virtual66/instagram'` },
+        urls: { sms: `https://5sim.net/v1/user/buy/activation/canada/virtual66/instagram` },
         requestConfig: {
             headers: {
                 "x-xsrf-token": "a6853df4-5c1f-46c7-8a94-b7b5764249d0"
