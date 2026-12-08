@@ -11,7 +11,10 @@ const cookies = [
     "cf_clearance=Cgf_uzG3qWViCAn_f0WhN2cz2LvUQsmNZ8P7dMYcsW-YjysOEiQP2Q0mROo8fMVNAxJWQqIz8NzuBINR_WK4jx1J6K5945HwWygtCVab8Y1fGrdoEl2yyx-IubmxohcK18EyWSA7juBgkmhlztZePaOhhb7DYk8Q2t-A9N44wK6PrrMrZjyRgwCETpbIs-vjmZRxcUaZcIhwE2nvCK165L21dzU_K9OqXHf_IrNy06jVDIVN7HWmVwT3wqrkAF0xSaP2h73wMUAFmsbvtlOSqJoCnlBpCKmecasBRcwYBJIDQSdmtTOMGogh_1HSMv7rBPnkKGSeY657H6-Kq4Auj_VhXmM2GNaT-q_kE6kozmHMg5awGD-RlSpnz4yrhHpGTNuKfvNWmBGhqbyehTx_E6bfxdq4fAUl1HCsXp5m5jI0NlLQr4RzzFaygpl721FKusQMr_T_YXq46fq86Nfw9Rqly1Ifv0mUhOPF5oG1N6rxOoXUVTIHFDSMArg5vGj6nzVw1pNVJubT2y6Cze65dEn9Fo7zuSLkB8nFWR_FTnb6nOOjHODVYgHgaimzaZn9V6f_cqf_l1Si59aJaA9OD5pFg0nxJ5OUjbqhzdBZok4qWfcObGOhozE327Im7hoDAbe0nxSr7s9JZzS3Bkd8etKkWqC5hUtffvqevujhcbjowZK_cIirF0uuK9JC3Q; Path=/",
     "__cf_bm=H_exK_hbKG3uMoa3Pq4cSGU7IpccQqhadQ5y3.hgQPQ-1796757527.4949148-1.0.1.1-rFysn163J.AIlWPMS.liGjehVK.5bAnk8UBbVqYk2niUnp_EB7OrFEoQ72tpAFMN40iCMV.TDWjbfMxb39bnz8YergOGifbKdORHgXCbZwg29qKSHng90e1_bR_3R9Ld; Path=/",
 ]
-cookieStore.set([])
+
+cookieStore.set(cookies)
+
+
 export async function buy() {
     const provider = "virtual66"
     const country = "Canada"
