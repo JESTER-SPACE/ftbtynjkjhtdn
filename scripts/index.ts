@@ -29,9 +29,13 @@ async function check(phone: string) {
     const account = userInfo.ig?.data?.caa_login_web?.error_code as null | number
     if (account == 1348009) {
         console.log(`ACCOUNT ${phone} IS VALID ...`);
+    } else {
+        console.log(JSON.stringify(userInfo));
+
     }
 }
 
+let i = 0
 async function validate() {
     const phones = [
         '+12423333355',
@@ -43,12 +47,11 @@ async function validate() {
         '+13105550192',
         'theflashpoint88',
 
-    ];
-
-    for (let i = 0; i < phones.length; i++) {
-        const phone = phones[i];
-        await check(phone)
-
+    ]
+    await check(phones[i])
+    i++
+    if (i < phones.length) {
+        validate()
     }
 
 
