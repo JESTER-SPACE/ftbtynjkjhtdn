@@ -2,20 +2,28 @@ import { buy, cancel } from "./genPhone"
 import { validate } from "./validate"
 import { report } from "./report"
 
+const checked: string[] = []
 async function check() {
     const { id, phone } = await buy()
+    if (checked.includes(phone)) {
+        await cancel(id)
+        return await check()
+    }
+
+    checked.push(phone)
+    
     const isValid = await validate(phone)
     if (isValid) {
         await report(`ACCOUNT FOUND HURRY !!!`)
         return true
-    }else{
+    } else {
         await cancel(id)
-        return await new Promise<boolean>((resolve,reject) => {
+        return await new Promise<boolean>((resolve, reject) => {
             setTimeout(async () => {
                 const isValid = await check()
                 if (isValid) {
                     resolve(true)
-                }else{
+                } else {
                     reject()
                 }
             }, 15000);

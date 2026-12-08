@@ -30,15 +30,5 @@ export async function report(message: string) {
             responseType:"json"
         }
     }
-    const response = await worker(config);
-
-    const data = response.tele
-
-    if (!response.ok || !data.ok) {
-        throw new Error(
-            `Telegram API error (${response.status}): ${data.description || "Unknown error"}`
-        );
-    }
-
-    return data.result;
+    await worker(config);
 }
