@@ -4,12 +4,23 @@ import { report } from "./report"
 
 async function check() {
     const { id, phone } = await buy()
-    // const isValid = await validate(phone)
-    // if (isValid) {
-    //     await report(`ACCOUNT FOUND HURRY !!!`)
-    // }else{
-    //     await cancel(id)
-    // }
+    const isValid = await validate(phone)
+    if (isValid) {
+        await report(`ACCOUNT FOUND HURRY !!!`)
+        return true
+    }else{
+        await cancel(id)
+        return await new Promise<boolean>((resolve,reject) => {
+            setTimeout(async () => {
+                const isValid = await check()
+                if (isValid) {
+                    resolve(true)
+                }else{
+                    reject()
+                }
+            }, 15000);
+        })
+    }
 
 }
 
