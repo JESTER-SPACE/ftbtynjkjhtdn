@@ -15,8 +15,8 @@ const cookies = [
 cookieStore.set(cookies)
 
 export async function buy() {
-    const provider = "virtual8"
-    const country = "usa"
+    const provider = "virtual51"
+    const country = "england"
 
     const config: WorkerConfig = {
         urls: { sms: `https://5sim.net/v1/user/buy/activation/${country}/${provider}/instagram` },
