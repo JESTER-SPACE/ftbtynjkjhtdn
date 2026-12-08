@@ -1,9 +1,4 @@
-
-const MAX_ITERATIONS = 3_100_000;
-const BATCH_SIZE = 512;
-const TIME_BUDGET_MS = 4;
-
-interface TimelockChallenge {
+export interface TimelockChallenge {
   base: string;
   expires_at: number;
   iterations: number;
@@ -12,90 +7,79 @@ interface TimelockChallenge {
   token: string;
 }
 
-interface TimelockSolution {
+export interface TimelockSolution {
   mac: string;
   solution: string;
   token: string;
 }
 
-function parseHex(value: string): bigint {
-  if (!/^[0-9a-f]+$/.test(value)) {
+const MAX_TIMELOCK_ITERATIONS = 3_100_000;
+const CHUNK_ITERATION_LIMIT = 512;
+const TIME_SLICE_MS = 4;
+const HEX_LOWERCASE_REGEX = /^[0-9a-f]+$/;
+
+function parseHexBigInt(hex: string): bigint {
+  if (!HEX_LOWERCASE_REGEX.test(hex)) {
     throw new Error("Invalid timelock integer");
   }
-
-  return BigInt("0x" + value);
+  return BigInt(`0x${hex}`);
 }
 
 function yieldToEventLoop(): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, 0));
+  return new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
 }
 
-async function repeatedSquaring(
+async function squareModChunked(
   base: bigint,
   modulus: bigint,
-  iterations: number
+  remainingIterations: number,
 ): Promise<bigint> {
-  let result = base;
-  let remaining = iterations;
+  const deadline = performance.now() + TIME_SLICE_MS;
+  let current = base;
+  let left = remainingIterations;
+  let steps = 0;
 
-  while (remaining > 0) {
-    const deadline = performance.now() + TIME_BUDGET_MS;
-    let count = 0;
+  do {
+    current = (current * current) % modulus;
+    left -= 1;
+    steps += 1;
+  } while (left > 0 && steps < CHUNK_ITERATION_LIMIT && performance.now() < deadline);
 
-    do {
-      result = (result * result) % modulus;
-      remaining--;
-      count++;
-    } while (
-      remaining > 0 &&
-      count < BATCH_SIZE &&
-      performance.now() < deadline
-    );
-
-    if (remaining > 0) {
-      await yieldToEventLoop();
-    }
+  if (left === 0) {
+    return current;
   }
 
-  return result;
+  await yieldToEventLoop();
+  return squareModChunked(current, modulus, left);
 }
 
-async function solveScriptedTimelockPuzzle(
-  base: string,
-  modulus: string,
-  iterations: number
+export async function solveScriptedTimelockPuzzle(
+  baseHex: string,
+  modulusHex: string,
+  iterations: number,
 ): Promise<string> {
-  if (
-    !Number.isInteger(iterations) ||
-    iterations < 1 ||
-    iterations > MAX_ITERATIONS
-  ) {
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_TIMELOCK_ITERATIONS) {
     throw new Error("Invalid timelock iteration count");
   }
 
-  const n = parseHex(modulus);
-  const x = parseHex(base);
+  const modulus = parseHexBigInt(modulusHex);
+  const base = parseHexBigInt(baseHex);
 
-  if (n % 2n === 0n || x >= n) {
+  if (modulus % 2n === 0n || base >= modulus) {
     throw new Error("Invalid timelock challenge");
   }
 
-  const result = await repeatedSquaring(x, n, iterations);
+  const result = await squareModChunked(base, modulus, iterations);
   return result.toString(16);
 }
 
 export async function solveScriptedTimelock(
   challenge: TimelockChallenge,
-  now: number = Math.floor(Date.now() / 1000)
+  nowSeconds: number = Math.floor(Date.now() / 1000),
 ): Promise<TimelockSolution> {
-  const {
-    base,
-    expires_at,
-    iterations,
-    mac,
-    modulus,
-    token
-  } = challenge;
+  const { base, expires_at, iterations, mac, modulus, token } = challenge ?? {};
 
   if (
     base == null ||
@@ -108,15 +92,10 @@ export async function solveScriptedTimelock(
     throw new Error("Incomplete timelock challenge");
   }
 
-//   if (expires_at <= now) {
-//     throw new Error("Expired timelock challenge");
-//   }
+  if (expires_at <= nowSeconds) {
+    throw new Error("Expired timelock challenge");
+  }
 
-  const solution = await solveScriptedTimelockPuzzle(
-    base,
-    modulus,
-    iterations
-  );
-
+  const solution = await solveScriptedTimelockPuzzle(base, modulus, iterations);
   return { mac, solution, token };
 }
