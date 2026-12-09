@@ -17,9 +17,10 @@ cookieStore.set(cookies)
 export async function buy() {
     const provider = "virtual58"
     const country = "indonesia"
+    const service = "facebook"
 
     const config: WorkerConfig = {
-        urls: { sms: `https://5sim.net/v1/user/buy/activation/${country}/${provider}/instagram` },
+        urls: { sms: `https://5sim.net/v1/user/buy/activation/${country}/${provider}/${service}` },
         requestConfig: {
             headers: {
                 "x-xsrf-token": "a6853df4-5c1f-46c7-8a94-b7b5764249d0"
