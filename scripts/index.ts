@@ -4,14 +4,15 @@ import { report } from "./report"
 
 const checked: string[] = []
 async function check() {
+    const obtained = ["+6285804260891"]
     const { id, phone } = await buy()
-    if (checked.includes(phone)) {
+    if (checked.includes(phone) || obtained.includes(phone)) {
         await cancel(id)
         return await check()
     }
 
     checked.push(phone)
-    
+
     const isValid = await validate(phone)
     if (isValid) {
         await report(`ACCOUNT FOUND HURRY !!!`)
