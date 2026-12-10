@@ -16,7 +16,7 @@ cookieStore.set(cookies)
 
 export async function buy() {
     const provider = "virtual51"
-    const country = "brazil"
+    const country = "england"
     const service = "facebook"
 
     const config: WorkerConfig = {
