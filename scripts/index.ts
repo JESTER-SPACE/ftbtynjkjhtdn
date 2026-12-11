@@ -4,7 +4,8 @@ import { report } from "./report"
 
 const checked: string[] = []
 async function check() {
-    const obtained = ["+6285804260891","+6285167945291","+6285804260891","+6285122515974","+6285124720348","+6285745772035","+6285643971348","+6285166510210"]
+    const obtained:string[] = []
+    // ["+6285804260891","+6285167945291","+6285804260891","+6285122515974","+6285124720348","+6285745772035","+6285643971348","+6285166510210"]
     const { id, phone } = await buy()
     if (checked.includes(phone) || obtained.includes(phone)) {
         await cancel(id)
